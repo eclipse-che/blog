@@ -160,6 +160,6 @@ Once connected, try asking your agent:
 
 ## Wrap-up
 
-That's it. Chemuxer started as a lightweight, terminal-first editor for Che. Since then broader tools like [herdr](https://github.com/herdrdev/herdr) and [orca](https://github.com/stablyai/orca) have appeared, and Chemuxer stays focused as a lightweight editor you can try in one workspace.
+Chemuxer started as a lightweight, terminal-first editor for Che. Since then, broader tools like [herdr](https://github.com/herdrdev/herdr) and [orca](https://github.com/stablyai/orca) have appeared, and Chemuxer stays focused as a lightweight editor you can try in one workspace.
 
 Chemuxer is an active che-incubator project. Try it and let me know what you think. The [repo](https://github.com/che-incubator/chemuxer) has the full feature list and architecture notes, and it's the place to file issues.
