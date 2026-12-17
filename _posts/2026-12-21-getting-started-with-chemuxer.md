@@ -162,4 +162,12 @@ Once connected, try asking your agent:
 
 Chemuxer started as a lightweight, terminal-first editor for Che. Since then, broader tools like [herdr](https://github.com/herdrdev/herdr) and [orca](https://github.com/stablyai/orca) have appeared, and Chemuxer stays focused as a lightweight editor you can try in one workspace.
 
+These projects overlap, but they are not drop-in replacements:
+
+| Project | What it is | Where it fits |
+| --- | --- | --- |
+| [Chemuxer](https://github.com/che-incubator/chemuxer) | Browser-based terminal multiplexer for Eclipse Che workspaces | Lightweight editor inside Che, with local or workspace-level agent integration |
+| [herdr](https://github.com/herdrdev/herdr) | Terminal-native runtime for coding agents | Persistent agent sessions in your existing local or SSH terminal |
+| [Orca](https://github.com/stablyai/orca) | Agent IDE with chat, terminal, orchestration, bots, and integrations | Broader agent workflows across local and remote machines |
+
 Chemuxer is an active che-incubator project. Try it and let me know what you think. The [repo](https://github.com/che-incubator/chemuxer) has the full feature list and architecture notes, and it's the place to file issues.
