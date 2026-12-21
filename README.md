@@ -12,7 +12,17 @@ Submit a pull request and ping reviewers on the `#forum-che` [slack](https://com
 
 Before opening a 'pull request' you may want to see how the blog post renders with Jekyll.
 
-### locally
+### Developer Sandbox
+
+[![Contribute](https://www.eclipse.org/che/contribute.svg)](https://workspaces.openshift.com#https://github.com/eclipse-che/blog)
+
+Click on the `Contribute` badge above.
+
+`https://workspaces.openshift.com#https://github.com/eclipse-che/blog`
+
+Vale and AsciiDoc Visual Studio Code extensions will report problems directly in the editor
+
+### Locally
 
 Using docker or Podman:
 
@@ -21,17 +31,6 @@ From the root directory of the repository:
 $ docker run --rm -it -p 4000:4000 -p 35729:35729 -v $(pwd):/projects quay.io/eclipse/che-blog:next jekyll serve --incremental --watch --host 0.0.0.0 --livereload --livereload-port 35729
 ```
 Content is available at http://localhost:4000
-
-
-### online
-
-[![Contribute](https://www.eclipse.org/che/contribute.svg)](https://workspaces.openshift.com#https://github.com/eclipse-che/blog)
-
-Open the devfile on a che server instance running DevWorkspaces: (devfile v2)
-
-`https://che-host#https://github.com/eclipse-che/blog`
-
-Vale and AsciiDoc Visual Studio Code extensions will report problems directly in the editor
 
 ## How to review a blog post
 
