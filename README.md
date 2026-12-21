@@ -23,13 +23,13 @@ $ docker run --rm -it -p 4000:4000 -p 35729:35729 -v $(pwd):/projects quay.io/ec
 Content is available at http://localhost:4000
 
 
-### online
+### Developer 
 
 [![Contribute](https://www.eclipse.org/che/contribute.svg)](https://workspaces.openshift.com#https://github.com/eclipse-che/blog)
 
-Open the devfile on a che server instance running DevWorkspaces: (devfile v2)
+Click on the `Contribute` link above.
 
-`https://che-host#https://github.com/eclipse-che/blog`
+`https://workspaces.openshift.com#https://github.com/eclipse-che/blog`
 
 Vale and AsciiDoc Visual Studio Code extensions will report problems directly in the editor
 
