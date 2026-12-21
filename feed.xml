@@ -1,4 +1,233 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.2.2">Jekyll</generator><link href="https://che.eclipseprojects.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://che.eclipseprojects.io/" rel="alternate" type="text/html" /><updated>2026-12-18T10:44:22+00:00</updated><id>https://che.eclipseprojects.io/feed.xml</id><title type="html">Eclipse Che Blog</title><subtitle>Eclipse Che runs IDEs in Kubernetes.</subtitle><entry><title type="html">Beyond Human IDEs: Running Agentic Cloud Development Environments in Eclipse Che</title><link href="https://che.eclipseprojects.io/2026/07/22/@rohan.kumar-beyond-human-ides-running-agentic-workspaces.html" rel="alternate" type="text/html" title="Beyond Human IDEs: Running Agentic Cloud Development Environments in Eclipse Che" /><published>2026-07-22T00:00:00+00:00</published><updated>2026-07-22T00:00:00+00:00</updated><id>https://che.eclipseprojects.io/2026/07/22/@rohan.kumar/beyond-human-ides-running-agentic-workspaces</id><content type="html" xml:base="https://che.eclipseprojects.io/2026/07/22/@rohan.kumar-beyond-human-ides-running-agentic-workspaces.html"><![CDATA[<div class="sect1">
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.2.2">Jekyll</generator><link href="https://che.eclipseprojects.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://che.eclipseprojects.io/" rel="alternate" type="text/html" /><updated>2026-12-21T13:53:03+00:00</updated><id>https://che.eclipseprojects.io/feed.xml</id><title type="html">Eclipse Che Blog</title><subtitle>Eclipse Che runs IDEs in Kubernetes.</subtitle><entry><title type="html">Getting Started with Chemuxer</title><link href="https://che.eclipseprojects.io/2026/12/21/@oleksii.kurinnyi-getting-started-with-chemuxer.html" rel="alternate" type="text/html" title="Getting Started with Chemuxer" /><published>2026-12-21T00:00:00+00:00</published><updated>2026-12-21T00:00:00+00:00</updated><id>https://che.eclipseprojects.io/2026/12/21/@oleksii.kurinnyi/getting-started-with-chemuxer</id><content type="html" xml:base="https://che.eclipseprojects.io/2026/12/21/@oleksii.kurinnyi-getting-started-with-chemuxer.html"><![CDATA[<p>Eclipse Che’s default che-code editor (Visual Studio Code) already lets you open several terminals in one browser tab, through its built-in terminal panel. That was fine until CLI AI agents showed up: loading the full IDE just to sit in a terminal running an agent stopped making sense. As a first step, we integrated <a href="https://github.com/tsl0922/ttyd">ttyd</a> as a lighter editor replacement. That looked much better, but our <code class="language-plaintext highlighter-rouge">ttyd</code> integration gave us a single browser terminal per workspace. Running a terminal multiplexer inside it was painful: copy-paste and keyboard shortcuts kept breaking. So I built Chemuxer.</p>
+
+<p><a href="https://github.com/che-incubator/chemuxer">Chemuxer</a> is a browser-based terminal multiplexer. It has split panes, tabs, drag-and-drop, a command palette, and shell sessions that survive a disconnect. An optional MCP server lets AI agents manage those sessions. You can run it as the editor for any Che workspace.</p>
+
+<p><img src="/assets/img/getting-started-with-chemuxer/chemuxer-overview.png" alt="Chemuxer with a backend build, git log, and test results in three panes" /></p>
+
+<p>Let’s launch a DevWorkspace with Chemuxer as the editor and try a few features.</p>
+
+<h2 id="what-is-chemuxer">What is Chemuxer?</h2>
+
+<p>Chemuxer is an open source project in the <a href="https://github.com/che-incubator">che-incubator</a> organization, built with TypeScript, React, and xterm.js. It runs as a single Node.js process, an Express server plus a WebSocket layer, that serves the terminal UI and manages your shell sessions.</p>
+
+<h3 id="what-it-brings-to-your-che-workspace">What it brings to your Che workspace</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>If you…</th>
+      <th>Chemuxer gives you…</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Live in the terminal</td>
+      <td>A lightweight browser multiplexer — no full IDE needed</td>
+    </tr>
+    <tr>
+      <td>Juggle builds, tests, and agents</td>
+      <td>Split panes and tabs with drag-and-drop</td>
+    </tr>
+    <tr>
+      <td>Get disconnected</td>
+      <td>Sessions that survive and reconnect automatically</td>
+    </tr>
+    <tr>
+      <td>Work with an AI agent</td>
+      <td>An MCP server on the same terminals you see</td>
+    </tr>
+    <tr>
+      <td>Want it in Che</td>
+      <td>A workspace editor that works with any repo</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="getting-started">Getting started</h2>
+
+<h3 id="prerequisites">Prerequisites</h3>
+
+<ul>
+  <li>Access to an Eclipse Che instance with Chemuxer available in the editor selector</li>
+</ul>
+
+<h3 id="step-1-launch-a-devworkspace-with-chemuxer-as-the-editor">Step 1: Launch a DevWorkspace with Chemuxer as the editor</h3>
+
+<p>From the Che dashboard, open <strong>Create Workspace</strong>. In <strong>Editor Selector</strong>, switch to <strong>Choose an Editor</strong>, then pick <strong>Chemuxer</strong> from the grid of available editors.</p>
+
+<p><img src="/assets/img/getting-started-with-chemuxer/chemuxer-editor-selector.png" alt="Editor selector with the Choose an Editor option" /></p>
+
+<p><img src="/assets/img/getting-started-with-chemuxer/chemuxer-editor-choice.png" alt="Chemuxer selected in the editor picker" /></p>
+
+<p>Then, in <strong>Git Repo URL</strong> near the top of the page, paste <code class="language-plaintext highlighter-rouge">https://github.com/eclipse-che/che-dashboard</code> and let Che load the devfile from the repo. Click <strong>Create &amp; Open</strong>. Che opens the workspace creation flow in a new tab. Any public Git repository works the same way — we’re using <code class="language-plaintext highlighter-rouge">che-dashboard</code> here as an example.</p>
+
+<p><img src="/assets/img/getting-started-with-chemuxer/chemuxer-git-repo-url.png" alt="Git Repo URL with the che-dashboard repository" /></p>
+
+<p>Che creates a DevWorkspace from the che-dashboard repo, starts the containers, and opens Chemuxer instead of the usual IDE.</p>
+
+<h3 id="step-2-first-look">Step 2: First look</h3>
+
+<p>Once the workspace is ready, Chemuxer opens with a single pane and a shell already running inside your project’s container. It works like a desktop terminal app, just in the browser.</p>
+
+<p><img src="/assets/img/getting-started-with-chemuxer/chemuxer-first-look.png" alt="Chemuxer open in a single pane with project files listed" /></p>
+
+<h2 id="things-to-try">Things to try</h2>
+
+<h3 id="run-a-build-and-tests-side-by-side">Run a build and tests side by side</h3>
+
+<p>When I work on che-dashboard, I prefer to keep watch builds (frontend, backend, or both) and tests running, with an agent in another pane. Let’s start simpler: the backend build next to its tests.</p>
+
+<p>Each new terminal starts in <code class="language-plaintext highlighter-rouge">/home/user</code>, so change to the cloned repository first. In this workspace, it’s <code class="language-plaintext highlighter-rouge">/projects/che-dashboard</code>. Install the dependencies and build the shared <code class="language-plaintext highlighter-rouge">@eclipse-che/common</code> package, which the backend build and tests need:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd</span> /projects/che-dashboard
+yarn <span class="nb">install
+</span>yarn workspace @eclipse-che/common build
+</code></pre></div></div>
+
+<p>The che-dashboard devfile defines the install command, but it doesn’t run automatically when the workspace starts. When both commands finish, open the command palette with <code class="language-plaintext highlighter-rouge">F1</code>, type <code class="language-plaintext highlighter-rouge">Split Right</code>, and press Enter. Chemuxer opens a new terminal in a pane to the right.</p>
+
+<p>In the left pane, build the dashboard backend:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd</span> /projects/che-dashboard
+yarn workspace @eclipse-che/dashboard-backend build
+</code></pre></div></div>
+
+<p>In the right pane, run its test suite:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd</span> /projects/che-dashboard
+yarn workspace @eclipse-che/dashboard-backend <span class="nb">test</span> <span class="nt">--runInBand</span>
+</code></pre></div></div>
+
+<p>Now you can watch the build output and test results side by side. Resize the split by dragging the divider between panes.</p>
+
+<p><img src="/assets/img/getting-started-with-chemuxer/chemuxer-build-and-test.png" alt="Dashboard backend build output and test results in side-by-side panes" /></p>
+
+<h3 id="close-the-tab-keep-the-process">Close the tab, keep the process</h3>
+
+<p>Start a long-running command in the left pane, such as the backend build in watch mode:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd</span> /projects/che-dashboard
+yarn workspace @eclipse-che/dashboard-backend build:watch
+</code></pre></div></div>
+
+<p>In the right pane, print the shell’s process ID:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">echo</span> <span class="s2">"shell PID: </span><span class="nv">$$</span><span class="s2">"</span>
+</code></pre></div></div>
+
+<p>Close the browser tab, then reopen the workspace. Your running process (including any TUI app) and its scrollback are still there, while the workspace and the Chemuxer server keep running.</p>
+
+<p>If the connection drops while the tab stays open, Chemuxer shows a reconnect countdown and reconnects to the same shell.</p>
+
+<p><img src="/assets/img/getting-started-with-chemuxer/chemuxer-disconnected.png" alt="Chemuxer showing the reconnect countdown while the page remains open" /></p>
+
+<p><img src="/assets/img/getting-started-with-chemuxer/chemuxer-reconnected.png" alt="Chemuxer reconnected to the running shell session" /></p>
+
+<p>Run <code class="language-plaintext highlighter-rouge">echo "shell PID: $$"</code> again after it reconnects. It prints the same process ID, because it’s still the same shell.</p>
+
+<h3 id="find-commands-in-the-palette-and-zoom-a-pane">Find commands in the palette and zoom a pane</h3>
+
+<p>You already used the command palette to split a pane. Open it with <code class="language-plaintext highlighter-rouge">F1</code> or <code class="language-plaintext highlighter-rouge">Ctrl/Cmd+Shift+P</code> (<code class="language-plaintext highlighter-rouge">Cmd</code> on macOS, <code class="language-plaintext highlighter-rouge">Ctrl</code> on Windows or Linux). Type <code class="language-plaintext highlighter-rouge">split</code> to filter the list, then choose <strong>Split Right</strong>, <strong>Split Left</strong>, <strong>Split Down</strong>, or <strong>Split Up</strong>. You can also choose <strong>Rename Terminal</strong> or <strong>Open Settings</strong> from the palette. To rename a tab with the mouse, right-click it and choose <strong>Rename</strong>.</p>
+
+<p>Palette commands act on the focused pane, so click the pane first if you want to split or rename a particular terminal.</p>
+
+<p>Press <code class="language-plaintext highlighter-rouge">Ctrl/Cmd+Shift+M</code> to show only the focused pane, and press it again to restore the other panes. If your browser intercepts that shortcut, press <code class="language-plaintext highlighter-rouge">F1</code> and choose <strong>Toggle Zoom Pane</strong> instead.</p>
+
+<p><img src="/assets/img/getting-started-with-chemuxer/chemuxer-command-palette.png" alt="Command palette filtered to show split commands" /></p>
+
+<h3 id="switch-themes-in-the-settings-editor">Switch themes in the settings editor</h3>
+
+<p>Open the command palette and select <strong>Open Settings</strong> to open Chemuxer’s Monaco-based JSON editor, with schema validation as you type. To keep a terminal visible alongside the editor, open Settings in one pane while another pane stays on its terminal tab.</p>
+
+<p>Change the existing <code class="language-plaintext highlighter-rouge">terminal.theme</code> value between <code class="language-plaintext highlighter-rouge">catppuccin-mocha</code> and <code class="language-plaintext highlighter-rouge">catppuccin-latte</code>, or adjust the font size. Press <code class="language-plaintext highlighter-rouge">Ctrl/Cmd+S</code> to save the JSON. The terminal applies the changes once the save completes, no restart needed.</p>
+
+<p><img src="/assets/img/getting-started-with-chemuxer/chemuxer-settings.png" alt="Chemuxer settings editor showing the terminal theme beside a terminal pane" /></p>
+
+<h3 id="let-an-ai-agent-use-your-terminals">Let an AI agent use your terminals</h3>
+
+<p>CLI agents are the reason Chemuxer exists, so it can also hand its terminals to one. <code class="language-plaintext highlighter-rouge">chemuxer-mcp</code> lets an MCP-capable AI agent use the same terminal sessions you see in the browser. It works across Chemuxer workspaces you have access to.</p>
+
+<p>The MCP server needs its own setup. Choosing Chemuxer as the editor doesn’t install it. Follow the <a href="https://github.com/che-incubator/chemuxer/blob/main/packages/chemuxer-mcp/README.md">MCP setup guide</a> to run the server locally using your kubeconfig, or deploy it alongside Chemuxer and connect through the npm stdio bridge.</p>
+
+<p>It exposes nine tools:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Task</th>
+      <th>Tools</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Find workspaces and sessions</td>
+      <td><code class="language-plaintext highlighter-rouge">list_workspaces</code>, <code class="language-plaintext highlighter-rouge">list_terminals</code></td>
+    </tr>
+    <tr>
+      <td>Read the current terminal output</td>
+      <td><code class="language-plaintext highlighter-rouge">get_terminal_output</code></td>
+    </tr>
+    <tr>
+      <td>Send text or control keys</td>
+      <td><code class="language-plaintext highlighter-rouge">send_terminal_input</code></td>
+    </tr>
+    <tr>
+      <td>Create or close a terminal</td>
+      <td><code class="language-plaintext highlighter-rouge">create_terminal</code>, <code class="language-plaintext highlighter-rouge">close_terminal</code></td>
+    </tr>
+    <tr>
+      <td>Read recent activity snapshots</td>
+      <td><code class="language-plaintext highlighter-rouge">get_activity_feed</code></td>
+    </tr>
+    <tr>
+      <td>Discover and run devfile exec commands</td>
+      <td><code class="language-plaintext highlighter-rouge">list_devfile_commands</code>, <code class="language-plaintext highlighter-rouge">run_devfile_command</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Once connected, try asking your agent:</p>
+
+<blockquote>
+  <p>Find my running Chemuxer workspace. Create a terminal, run <code class="language-plaintext highlighter-rouge">pwd</code>, read its output, and close only the terminal you created.</p>
+</blockquote>
+
+<p><code class="language-plaintext highlighter-rouge">send_terminal_input</code> only confirms that the input was accepted, so the agent needs to call <code class="language-plaintext highlighter-rouge">get_terminal_output</code> afterward to read the current terminal buffer (the last 16 KiB by default). For longer-running work, <code class="language-plaintext highlighter-rouge">get_activity_feed</code> collects changed terminal snapshots across workspaces, every 60 seconds by default. Use the current-output tool when you need an immediate result.</p>
+
+<h2 id="wrap-up">Wrap-up</h2>
+
+<p>Chemuxer started as a lightweight, terminal-first editor for Che. Since then, broader tools like <a href="https://github.com/herdrdev/herdr">herdr</a> and <a href="https://github.com/stablyai/orca">orca</a> have appeared, and Chemuxer stays focused as a lightweight editor you can try in one workspace.</p>
+
+<p>These projects overlap, but they are not drop-in replacements:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Project</th>
+      <th>What it is</th>
+      <th>Where it fits</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://github.com/che-incubator/chemuxer">Chemuxer</a></td>
+      <td>Browser-based terminal multiplexer for Eclipse Che workspaces</td>
+      <td>Lightweight editor inside Che, with local or workspace-level agent integration</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/herdrdev/herdr">herdr</a></td>
+      <td>Terminal-native runtime for coding agents</td>
+      <td>Persistent agent sessions in your existing local or SSH terminal</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/stablyai/orca">Orca</a></td>
+      <td>Agent IDE with chat, terminal, orchestration, bots, and integrations</td>
+      <td>Broader agent workflows across local and remote machines</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Chemuxer is an active che-incubator project. Try it and let me know what you think. The <a href="https://github.com/che-incubator/chemuxer">repo</a> has the full feature list and architecture notes, and it’s the place to file issues.</p>]]></content><author><name>Oleksii Kurinnyi</name></author><summary type="html"><![CDATA[Run Chemuxer, a browser-based terminal multiplexer, as the editor for an Eclipse Che workspace: split panes, persistent sessions, and an MCP server for AI agents.]]></summary></entry><entry><title type="html">Beyond Human IDEs: Running Agentic Cloud Development Environments in Eclipse Che</title><link href="https://che.eclipseprojects.io/2026/07/22/@rohan.kumar-beyond-human-ides-running-agentic-workspaces.html" rel="alternate" type="text/html" title="Beyond Human IDEs: Running Agentic Cloud Development Environments in Eclipse Che" /><published>2026-07-22T00:00:00+00:00</published><updated>2026-07-22T00:00:00+00:00</updated><id>https://che.eclipseprojects.io/2026/07/22/@rohan.kumar/beyond-human-ides-running-agentic-workspaces</id><content type="html" xml:base="https://che.eclipseprojects.io/2026/07/22/@rohan.kumar-beyond-human-ides-running-agentic-workspaces.html"><![CDATA[<div class="sect1">
 <h2 id="_introduction">Introduction</h2>
 <div class="sectionbody">
 <div class="paragraph">
@@ -2166,190 +2395,4 @@ attributes:
 <p>Eclipse Che&#8217;s new security features, such as limiting simultaneous workspaces and configuring allowed URLs, give administrators greater control over resource usage and workspace security in cloud-native environments. Implementing these updates allows organizations to improve the efficiency and safety of their development workflows, resulting in a secure and well-regulated workspace.</p>
 </div>
 </div>
-</div>]]></content><author><name>Anatolii Bazko</name></author><summary type="html"><![CDATA[Boosting CDE Security on Kubernetes cluster: A Guide to new features]]></summary></entry><entry><title type="html">Writing documentation in Eclipse Che</title><link href="https://che.eclipseprojects.io/2024/08/09/@deerskindoll-writing-docs-with-che.html" rel="alternate" type="text/html" title="Writing documentation in Eclipse Che" /><published>2024-08-09T00:00:00+00:00</published><updated>2024-08-09T00:00:00+00:00</updated><id>https://che.eclipseprojects.io/2024/08/09/@deerskindoll/writing-docs-with-che</id><content type="html" xml:base="https://che.eclipseprojects.io/2024/08/09/@deerskindoll-writing-docs-with-che.html"><![CDATA[<div class="sect1">
-<h2 id="_the-quick-and-easy-way-to-create-documentation">The quick and easy way to create documentation</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>With Eclipse Che, writing technical documentation is even easier than you think.
-Let&#8217;s use the <a href="https://github.com/eclipse-che/che-docs">Eclipse Che documentation repository on GitHub</a>.
-The che-docs repository was created with community contribution in mind,
-featuring tools you need to create and test your content.
-And from the initial draft to submitting a PR,
-everything is happening in the environment you&#8217;re already familiar with: an Eclipse Che cloud development environment (CDE).</p>
-</div>
-<div class="imageblock">
-<div class="content">
-<img src="/assets/img/contributing-to-eclipse-che-docs/workspace-with-preview.png" alt="An Eclipse Che CDE created from the che-docs repository.">
-</div>
-<div class="title">Figure 1. An Eclipse Che CDE created from the che-docs repository.</div>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_getting-started">Getting started</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>Click the Developer Workspace button in the che-docs repository <a href="https://github.com/eclipse-che/che-docs?tab=readme-ov-file#eclipse-che-documentation-project">README</a> file.
-This opens a clone of the repository in an Eclipse Che workspace hosted
-by Red Hat in the <a href="https://developers.redhat.com/developer-sandbox">Developer Sandbox</a>.
-Alternatively, you can click right here:</p>
-</div>
-<div class="imageblock">
-<div class="content">
-<a class="image" href="https://workspaces.openshift.com#https://github.com/eclipse/che-docs"><img src="https://www.eclipse.org/che/contribute.svg" alt="contribute"></a>
-</div>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_how-does-it-work">How does it work?</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>What about the che-docs repository makes using an Eclipse Che CDE to contribute content so convenient? The following two elements:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p><a href="https://eclipse.dev/che/docs/stable/end-user-guide/devfile-introduction/">devfile</a></p>
-</li>
-<li>
-<p>list of <a href="https://eclipse.dev/che/docs/stable/end-user-guide/microsoft-visual-studio-code-open-source-ide/#automating-installation-of-microsoft-visual-studio-code-extensions-at-workspace-startup">automatically installed Microsoft Visual Studio Code extensions</a></p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>Let&#8217;s look at the devfile first.
-The che-docs repository contains a simple <a href="https://github.com/eclipse-che/che-docs/blob/main/devfile.yaml">devfile</a>
-that defines the basic features of the che-docs workspace.
-It also includes a command for building a preview of your newly created content:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="rouge highlight" style="color: #f8f8f2;background-color: #49483e"><code data-lang="code"># sh tools/preview.sh</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>This is helpful not only for checking the layout of the document but also for making sure that embedded images,
-links and code blocks are displayed correctly.
-Additionally, the preview script features a Vale-based grammar check you can also use separately.
-More about this in a moment.</p>
-</div>
-<div class="paragraph">
-<p>By default, the che-docs workspace launches with Visual Studio Code - Open Source ("Code - OSS") as the IDE.
-This is relevant for the second file mentioned above.
-The che-docs repository features an <a href="https://github.com/eclipse-che/che-docs/blob/main/.vscode/extensions.json">extensions.json</a> file listing Visual Studio Code extensions
-you need for writing Eclipse Che content.
-When you launch the che-docs workspace for the first time,
-these extensions are installed automatically:</p>
-</div>
-<div class="imageblock">
-<div class="content">
-<img src="/assets/img/contributing-to-eclipse-che-docs/extensions.png" alt="Overview of automatically installed extensions, including the Vale extension.">
-</div>
-<div class="title">Figure 2. Overview of automatically installed extensions, including the Vale extension.</div>
-</div>
-<div class="paragraph">
-<p>You can start working immediately,
-with minimal additional setup required.</p>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_getting-started-2">Getting started</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>By launching the che-docs workspace, you&#8217;re almost ready to go:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>You have a clone of the che-docs repository</p>
-</li>
-<li>
-<p>You have an IDE to write in.</p>
-</li>
-<li>
-<p>You have required extensions installed.</p>
-</li>
-<li>
-<p>You have a preview build script.</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>There are only three things left to do.</p>
-</div>
-<div class="olist arabic">
-<ol class="arabic">
-<li>
-<p>Read the <a href="https://github.com/eclipse-che/che-docs/blob/main/CONTRIBUTING.adoc">contribution guidelines</a>.</p>
-</li>
-<li>
-<p>Read how to <a href="https://redhat-documentation.github.io/supplementary-style-guide/#technical-examples">document commands</a> for Eclipse Che documentation.</p>
-</li>
-<li>
-<p>Update the grammar- and spelling-checking <a href="https://marketplace.visualstudio.com/items?itemName=ChrisChinchilla.vale-vscode">Vale extension</a> by running the <code>vale-sync</code> command defined in the <a href="https://github.com/eclipse-che/che-docs/blob/main/devfile.yaml">devfile</a> or directly execute it in the terminal:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="rouge highlight" style="color: #f8f8f2;background-color: #49483e"><code data-lang="code"># vale sync</code></pre>
-</div>
-</div>
-</li>
-</ol>
-</div>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<div class="title">Note</div>
-</td>
-<td class="content">
-<div class="paragraph">
-<p>The Vale extension included in the che-docs repository follows the grammatical,
-spelling and stylistic rules from the <a href="https://redhat-documentation.github.io/supplementary-style-guide/">Red Hat supplementary style guide</a>.</p>
-</div>
-</td>
-</tr>
-</table>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_writing-tips">Writing tips</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>A good technical document is easy to read and easy to follow.
-Here are a few tips that will help you write great technical content:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>Keep it simple. Avoid self-referential language ("this article is about&#8230;&#8203;"), overly long introductions, and deep-dives into the feature&#8217;s history.</p>
-</li>
-<li>
-<p>Keep it accessible. Short paragraphs, sentences and words make your content easy to read.</p>
-</li>
-<li>
-<p>Keep the focus on the user. Write the content around what the user can achieve when they follow your instructions.</p>
-</li>
-<li>
-<p>Keep passive voice to a minimum.</p>
-</li>
-</ul>
-</div>
-<div class="imageblock">
-<div class="content">
-<img src="/assets/img/contributing-to-eclipse-che-docs/pp-hemingway.png" alt="The famous opening lines of Jane Austen&#8217;s Pride and Prejudice novel don&#8217;t follow any of the writing tips listed in this blog post. At grade 16, they also have a very high readability score in the Hemingway Editor. Your technical document should have a readability score between grade 9 and 11.">
-</div>
-<div class="title">Figure 3. The famous opening lines of Jane Austen&#8217;s Pride and Prejudice novel don&#8217;t follow any of the writing tips listed in this blog post. At grade 16, they also have a very high readability score in the Hemingway Editor. Your technical document should have a readability score between grade 9 and 11.</div>
-</div>
-<div class="paragraph">
-<p>If you want to learn more about technical writing in general,
-check out the <a href="https://developers.google.com/style">Google developer documentation style guide</a>.
-The readability test is a part of the <a href="https://hemingwayapp.com/">Hemingway Editor</a>.</p>
-</div>
-<div class="paragraph">
-<p>Happy writing!</p>
-</div>
-</div>
-</div>]]></content><author><name>Jana Vrbkova</name></author><summary type="html"><![CDATA[Write documentation using an Eclipse Che CDE.]]></summary></entry></feed>
+</div>]]></content><author><name>Anatolii Bazko</name></author><summary type="html"><![CDATA[Boosting CDE Security on Kubernetes cluster: A Guide to new features]]></summary></entry></feed>

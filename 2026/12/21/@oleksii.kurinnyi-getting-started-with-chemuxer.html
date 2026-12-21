@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Begin Jekyll SEO tag v2.8.0 -->
+    <title>Getting Started with Chemuxer | Eclipse Che Blog</title>
+    <meta name="generator" content="Jekyll v4.2.2" />
+    <meta property="og:title" content="Getting Started with Chemuxer" />
+    <meta name="author" content="Oleksii Kurinnyi" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      name="description"
+      content="Run Chemuxer, a browser-based terminal multiplexer, as the editor for an Eclipse Che workspace: split panes, persistent sessions, and an MCP server for AI agents."
+    />
+    <meta
+      property="og:description"
+      content="Run Chemuxer, a browser-based terminal multiplexer, as the editor for an Eclipse Che workspace: split panes, persistent sessions, and an MCP server for AI agents."
+    />
+    <link
+      rel="canonical"
+      href="https://che.eclipseprojects.io/2026/12/21/@oleksii.kurinnyi-getting-started-with-chemuxer.html"
+    />
+    <meta
+      property="og:url"
+      content="https://che.eclipseprojects.io/2026/12/21/@oleksii.kurinnyi-getting-started-with-chemuxer.html"
+    />
+    <meta property="og:site_name" content="Eclipse Che Blog" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="article:published_time"
+      content="2026-12-21T00:00:00+00:00"
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta property="twitter:title" content="Getting Started with Chemuxer" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "author": { "@type": "Person", "name": "Oleksii Kurinnyi" },
+        "dateModified": "2026-12-21T00:00:00+00:00",
+        "datePublished": "2026-12-21T00:00:00+00:00",
+        "description": "Run Chemuxer, a browser-based terminal multiplexer, as the editor for an Eclipse Che workspace: split panes, persistent sessions, and an MCP server for AI agents.",
+        "headline": "Getting Started with Chemuxer",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://che.eclipseprojects.io/2026/12/21/@oleksii.kurinnyi-getting-started-with-chemuxer.html"
+        },
+        "url": "https://che.eclipseprojects.io/2026/12/21/@oleksii.kurinnyi-getting-started-with-chemuxer.html"
+      }
+    </script>
+    <!-- End Jekyll SEO tag -->
+    <link rel="stylesheet" href="/assets/main.css" />
+    <link
+      type="application/atom+xml"
+      rel="alternate"
+      href="https://che.eclipseprojects.io/feed.xml"
+      title="Eclipse Che Blog"
+    />
+    <script>
+      if (
+        !(
+          window.doNotTrack === "1" ||
+          navigator.doNotTrack === "1" ||
+          navigator.doNotTrack === "yes" ||
+          navigator.msDoNotTrack === "1"
+        )
+      ) {
+        (function (i, s, o, g, r, a, m) {
+          i["GoogleAnalyticsObject"] = r;
+          (i[r] =
+            i[r] ||
+            function () {
+              (i[r].q = i[r].q || []).push(arguments);
+            }),
+            (i[r].l = 1 * new Date());
+          (a = s.createElement(o)), (m = s.getElementsByTagName(o)[0]);
+          a.async = 1;
+          a.src = g;
+          m.parentNode.insertBefore(a, m);
+        })(
+          window,
+          document,
+          "script",
+          "https://www.google-analytics.com/analytics.js",
+          "ga"
+        );
+
+        ga("create", "UA-215676970-1", "auto");
+        ga("send", "pageview");
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header" role="banner">
+      <div class="wrapper">
+        <a class="site-title" rel="author" href="/">Eclipse Che Blog</a>
+        <nav class="site-nav">
+          <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+          <label for="nav-trigger">
+            <span class="menu-icon">
+              <svg viewBox="0 0 18 15" width="18px" height="15px">
+                <path
+                  d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"
+                />
+              </svg>
+            </span>
+          </label>
+
+          <div class="trigger"></div>
+        </nav>
+      </div>
+    </header>
+    <main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article
+          class="post h-entry"
+          itemscope
+          itemtype="http://schema.org/BlogPosting"
+        >
+          <header class="post-header">
+            <h1 class="post-title p-name" itemprop="name headline">
+              Getting Started with Chemuxer
+            </h1>
+            <p class="post-meta">
+              <time
+                class="dt-published"
+                datetime="2026-12-21T00:00:00+00:00"
+                itemprop="datePublished"
+                >Dec 21, 2026 </time
+              >•
+              <span
+                itemprop="author"
+                itemscope
+                itemtype="http://schema.org/Person"
+                ><span class="p-author h-card" itemprop="name"
+                  >Oleksii Kurinnyi</span
+                ></span
+              >
+            </p>
+          </header>
+
+          <div class="post-content e-content" itemprop="articleBody">
+            <p>
+              Eclipse Che’s default che-code editor (Visual Studio Code) already
+              lets you open several terminals in one browser tab, through its
+              built-in terminal panel. That was fine until CLI AI agents showed
+              up: loading the full IDE just to sit in a terminal running an
+              agent stopped making sense. As a first step, we integrated
+              <a href="https://github.com/tsl0922/ttyd">ttyd</a> as a lighter
+              editor replacement. That looked much better, but our
+              <code class="language-plaintext highlighter-rouge">ttyd</code>
+              integration gave us a single browser terminal per workspace.
+              Running a terminal multiplexer inside it was painful: copy-paste
+              and keyboard shortcuts kept breaking. So I built Chemuxer.
+            </p>
+
+            <p>
+              <a href="https://github.com/che-incubator/chemuxer">Chemuxer</a>
+              is a browser-based terminal multiplexer. It has split panes, tabs,
+              drag-and-drop, a command palette, and shell sessions that survive
+              a disconnect. An optional MCP server lets AI agents manage those
+              sessions. You can run it as the editor for any Che workspace.
+            </p>
+
+            <p>
+              <img
+                src="/assets/img/getting-started-with-chemuxer/chemuxer-overview.png"
+                alt="Chemuxer with a backend build, git log, and test results in three panes"
+              />
+            </p>
+
+            <p>
+              Let’s launch a DevWorkspace with Chemuxer as the editor and try a
+              few features.
+            </p>
+
+            <h2 id="what-is-chemuxer">What is Chemuxer?</h2>
+
+            <p>
+              Chemuxer is an open source project in the
+              <a href="https://github.com/che-incubator">che-incubator</a>
+              organization, built with TypeScript, React, and xterm.js. It runs
+              as a single Node.js process, an Express server plus a WebSocket
+              layer, that serves the terminal UI and manages your shell
+              sessions.
+            </p>
+
+            <h3 id="what-it-brings-to-your-che-workspace">
+              What it brings to your Che workspace
+            </h3>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>If you…</th>
+                  <th>Chemuxer gives you…</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Live in the terminal</td>
+                  <td>
+                    A lightweight browser multiplexer — no full IDE needed
+                  </td>
+                </tr>
+                <tr>
+                  <td>Juggle builds, tests, and agents</td>
+                  <td>Split panes and tabs with drag-and-drop</td>
+                </tr>
+                <tr>
+                  <td>Get disconnected</td>
+                  <td>Sessions that survive and reconnect automatically</td>
+                </tr>
+                <tr>
+                  <td>Work with an AI agent</td>
+                  <td>An MCP server on the same terminals you see</td>
+                </tr>
+                <tr>
+                  <td>Want it in Che</td>
+                  <td>A workspace editor that works with any repo</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h2 id="getting-started">Getting started</h2>
+
+            <h3 id="prerequisites">Prerequisites</h3>
+
+            <ul>
+              <li>
+                Access to an Eclipse Che instance with Chemuxer available in the
+                editor selector
+              </li>
+            </ul>
+
+            <h3 id="step-1-launch-a-devworkspace-with-chemuxer-as-the-editor">
+              Step 1: Launch a DevWorkspace with Chemuxer as the editor
+            </h3>
+
+            <p>
+              From the Che dashboard, open <strong>Create Workspace</strong>. In
+              <strong>Editor Selector</strong>, switch to
+              <strong>Choose an Editor</strong>, then pick
+              <strong>Chemuxer</strong> from the grid of available editors.
+            </p>
+
+            <p>
+              <img
+                src="/assets/img/getting-started-with-chemuxer/chemuxer-editor-selector.png"
+                alt="Editor selector with the Choose an Editor option"
+              />
+            </p>
+
+            <p>
+              <img
+                src="/assets/img/getting-started-with-chemuxer/chemuxer-editor-choice.png"
+                alt="Chemuxer selected in the editor picker"
+              />
+            </p>
+
+            <p>
+              Then, in <strong>Git Repo URL</strong> near the top of the page,
+              paste
+              <code class="language-plaintext highlighter-rouge"
+                >https://github.com/eclipse-che/che-dashboard</code
+              >
+              and let Che load the devfile from the repo. Click
+              <strong>Create &amp; Open</strong>. Che opens the workspace
+              creation flow in a new tab. Any public Git repository works the
+              same way — we’re using
+              <code class="language-plaintext highlighter-rouge"
+                >che-dashboard</code
+              >
+              here as an example.
+            </p>
+
+            <p>
+              <img
+                src="/assets/img/getting-started-with-chemuxer/chemuxer-git-repo-url.png"
+                alt="Git Repo URL with the che-dashboard repository"
+              />
+            </p>
+
+            <p>
+              Che creates a DevWorkspace from the che-dashboard repo, starts the
+              containers, and opens Chemuxer instead of the usual IDE.
+            </p>
+
+            <h3 id="step-2-first-look">Step 2: First look</h3>
+
+            <p>
+              Once the workspace is ready, Chemuxer opens with a single pane and
+              a shell already running inside your project’s container. It works
+              like a desktop terminal app, just in the browser.
+            </p>
+
+            <p>
+              <img
+                src="/assets/img/getting-started-with-chemuxer/chemuxer-first-look.png"
+                alt="Chemuxer open in a single pane with project files listed"
+              />
+            </p>
+
+            <h2 id="things-to-try">Things to try</h2>
+
+            <h3 id="run-a-build-and-tests-side-by-side">
+              Run a build and tests side by side
+            </h3>
+
+            <p>
+              When I work on che-dashboard, I prefer to keep watch builds
+              (frontend, backend, or both) and tests running, with an agent in
+              another pane. Let’s start simpler: the backend build next to its
+              tests.
+            </p>
+
+            <p>
+              Each new terminal starts in
+              <code class="language-plaintext highlighter-rouge"
+                >/home/user</code
+              >, so change to the cloned repository first. In this workspace,
+              it’s
+              <code class="language-plaintext highlighter-rouge"
+                >/projects/che-dashboard</code
+              >. Install the dependencies and build the shared
+              <code class="language-plaintext highlighter-rouge"
+                >@eclipse-che/common</code
+              >
+              package, which the backend build and tests need:
+            </p>
+
+            <div class="language-bash highlighter-rouge">
+              <div class="highlight">
+                <pre
+                  class="highlight"
+                ><code><span class="nb">cd</span> /projects/che-dashboard
+yarn <span class="nb">install
+</span>yarn workspace @eclipse-che/common build
+</code></pre>
+              </div>
+            </div>
+
+            <p>
+              The che-dashboard devfile defines the install command, but it
+              doesn’t run automatically when the workspace starts. When both
+              commands finish, open the command palette with
+              <code class="language-plaintext highlighter-rouge">F1</code>, type
+              <code class="language-plaintext highlighter-rouge"
+                >Split Right</code
+              >, and press Enter. Chemuxer opens a new terminal in a pane to the
+              right.
+            </p>
+
+            <p>In the left pane, build the dashboard backend:</p>
+
+            <div class="language-bash highlighter-rouge">
+              <div class="highlight">
+                <pre
+                  class="highlight"
+                ><code><span class="nb">cd</span> /projects/che-dashboard
+yarn workspace @eclipse-che/dashboard-backend build
+</code></pre>
+              </div>
+            </div>
+
+            <p>In the right pane, run its test suite:</p>
+
+            <div class="language-bash highlighter-rouge">
+              <div class="highlight">
+                <pre
+                  class="highlight"
+                ><code><span class="nb">cd</span> /projects/che-dashboard
+yarn workspace @eclipse-che/dashboard-backend <span class="nb">test</span> <span class="nt">--runInBand</span>
+</code></pre>
+              </div>
+            </div>
+
+            <p>
+              Now you can watch the build output and test results side by side.
+              Resize the split by dragging the divider between panes.
+            </p>
+
+            <p>
+              <img
+                src="/assets/img/getting-started-with-chemuxer/chemuxer-build-and-test.png"
+                alt="Dashboard backend build output and test results in side-by-side panes"
+              />
+            </p>
+
+            <h3 id="close-the-tab-keep-the-process">
+              Close the tab, keep the process
+            </h3>
+
+            <p>
+              Start a long-running command in the left pane, such as the backend
+              build in watch mode:
+            </p>
+
+            <div class="language-bash highlighter-rouge">
+              <div class="highlight">
+                <pre
+                  class="highlight"
+                ><code><span class="nb">cd</span> /projects/che-dashboard
+yarn workspace @eclipse-che/dashboard-backend build:watch
+</code></pre>
+              </div>
+            </div>
+
+            <p>In the right pane, print the shell’s process ID:</p>
+
+            <div class="language-bash highlighter-rouge">
+              <div class="highlight">
+                <pre
+                  class="highlight"
+                ><code><span class="nb">echo</span> <span class="s2">"shell PID: </span><span class="nv">$$</span><span class="s2">"</span>
+</code></pre>
+              </div>
+            </div>
+
+            <p>
+              Close the browser tab, then reopen the workspace. Your running
+              process (including any TUI app) and its scrollback are still
+              there, while the workspace and the Chemuxer server keep running.
+            </p>
+
+            <p>
+              If the connection drops while the tab stays open, Chemuxer shows a
+              reconnect countdown and reconnects to the same shell.
+            </p>
+
+            <p>
+              <img
+                src="/assets/img/getting-started-with-chemuxer/chemuxer-disconnected.png"
+                alt="Chemuxer showing the reconnect countdown while the page remains open"
+              />
+            </p>
+
+            <p>
+              <img
+                src="/assets/img/getting-started-with-chemuxer/chemuxer-reconnected.png"
+                alt="Chemuxer reconnected to the running shell session"
+              />
+            </p>
+
+            <p>
+              Run
+              <code class="language-plaintext highlighter-rouge"
+                >echo "shell PID: $$"</code
+              >
+              again after it reconnects. It prints the same process ID, because
+              it’s still the same shell.
+            </p>
+
+            <h3 id="find-commands-in-the-palette-and-zoom-a-pane">
+              Find commands in the palette and zoom a pane
+            </h3>
+
+            <p>
+              You already used the command palette to split a pane. Open it with
+              <code class="language-plaintext highlighter-rouge">F1</code> or
+              <code class="language-plaintext highlighter-rouge"
+                >Ctrl/Cmd+Shift+P</code
+              >
+              (<code class="language-plaintext highlighter-rouge">Cmd</code> on
+              macOS,
+              <code class="language-plaintext highlighter-rouge">Ctrl</code> on
+              Windows or Linux). Type
+              <code class="language-plaintext highlighter-rouge">split</code> to
+              filter the list, then choose <strong>Split Right</strong>,
+              <strong>Split Left</strong>, <strong>Split Down</strong>, or
+              <strong>Split Up</strong>. You can also choose
+              <strong>Rename Terminal</strong> or
+              <strong>Open Settings</strong> from the palette. To rename a tab
+              with the mouse, right-click it and choose <strong>Rename</strong>.
+            </p>
+
+            <p>
+              Palette commands act on the focused pane, so click the pane first
+              if you want to split or rename a particular terminal.
+            </p>
+
+            <p>
+              Press
+              <code class="language-plaintext highlighter-rouge"
+                >Ctrl/Cmd+Shift+M</code
+              >
+              to show only the focused pane, and press it again to restore the
+              other panes. If your browser intercepts that shortcut, press
+              <code class="language-plaintext highlighter-rouge">F1</code> and
+              choose <strong>Toggle Zoom Pane</strong> instead.
+            </p>
+
+            <p>
+              <img
+                src="/assets/img/getting-started-with-chemuxer/chemuxer-command-palette.png"
+                alt="Command palette filtered to show split commands"
+              />
+            </p>
+
+            <h3 id="switch-themes-in-the-settings-editor">
+              Switch themes in the settings editor
+            </h3>
+
+            <p>
+              Open the command palette and select
+              <strong>Open Settings</strong> to open Chemuxer’s Monaco-based
+              JSON editor, with schema validation as you type. To keep a
+              terminal visible alongside the editor, open Settings in one pane
+              while another pane stays on its terminal tab.
+            </p>
+
+            <p>
+              Change the existing
+              <code class="language-plaintext highlighter-rouge"
+                >terminal.theme</code
+              >
+              value between
+              <code class="language-plaintext highlighter-rouge"
+                >catppuccin-mocha</code
+              >
+              and
+              <code class="language-plaintext highlighter-rouge"
+                >catppuccin-latte</code
+              >, or adjust the font size. Press
+              <code class="language-plaintext highlighter-rouge"
+                >Ctrl/Cmd+S</code
+              >
+              to save the JSON. The terminal applies the changes once the save
+              completes, no restart needed.
+            </p>
+
+            <p>
+              <img
+                src="/assets/img/getting-started-with-chemuxer/chemuxer-settings.png"
+                alt="Chemuxer settings editor showing the terminal theme beside a terminal pane"
+              />
+            </p>
+
+            <h3 id="let-an-ai-agent-use-your-terminals">
+              Let an AI agent use your terminals
+            </h3>
+
+            <p>
+              CLI agents are the reason Chemuxer exists, so it can also hand its
+              terminals to one.
+              <code class="language-plaintext highlighter-rouge"
+                >chemuxer-mcp</code
+              >
+              lets an MCP-capable AI agent use the same terminal sessions you
+              see in the browser. It works across Chemuxer workspaces you have
+              access to.
+            </p>
+
+            <p>
+              The MCP server needs its own setup. Choosing Chemuxer as the
+              editor doesn’t install it. Follow the
+              <a
+                href="https://github.com/che-incubator/chemuxer/blob/main/packages/chemuxer-mcp/README.md"
+                >MCP setup guide</a
+              >
+              to run the server locally using your kubeconfig, or deploy it
+              alongside Chemuxer and connect through the npm stdio bridge.
+            </p>
+
+            <p>It exposes nine tools:</p>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Tools</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Find workspaces and sessions</td>
+                  <td>
+                    <code class="language-plaintext highlighter-rouge"
+                      >list_workspaces</code
+                    >,
+                    <code class="language-plaintext highlighter-rouge"
+                      >list_terminals</code
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td>Read the current terminal output</td>
+                  <td>
+                    <code class="language-plaintext highlighter-rouge"
+                      >get_terminal_output</code
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td>Send text or control keys</td>
+                  <td>
+                    <code class="language-plaintext highlighter-rouge"
+                      >send_terminal_input</code
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td>Create or close a terminal</td>
+                  <td>
+                    <code class="language-plaintext highlighter-rouge"
+                      >create_terminal</code
+                    >,
+                    <code class="language-plaintext highlighter-rouge"
+                      >close_terminal</code
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td>Read recent activity snapshots</td>
+                  <td>
+                    <code class="language-plaintext highlighter-rouge"
+                      >get_activity_feed</code
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td>Discover and run devfile exec commands</td>
+                  <td>
+                    <code class="language-plaintext highlighter-rouge"
+                      >list_devfile_commands</code
+                    >,
+                    <code class="language-plaintext highlighter-rouge"
+                      >run_devfile_command</code
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p>Once connected, try asking your agent:</p>
+
+            <blockquote>
+              <p>
+                Find my running Chemuxer workspace. Create a terminal, run
+                <code class="language-plaintext highlighter-rouge">pwd</code>,
+                read its output, and close only the terminal you created.
+              </p>
+            </blockquote>
+
+            <p>
+              <code class="language-plaintext highlighter-rouge"
+                >send_terminal_input</code
+              >
+              only confirms that the input was accepted, so the agent needs to
+              call
+              <code class="language-plaintext highlighter-rouge"
+                >get_terminal_output</code
+              >
+              afterward to read the current terminal buffer (the last 16 KiB by
+              default). For longer-running work,
+              <code class="language-plaintext highlighter-rouge"
+                >get_activity_feed</code
+              >
+              collects changed terminal snapshots across workspaces, every 60
+              seconds by default. Use the current-output tool when you need an
+              immediate result.
+            </p>
+
+            <h2 id="wrap-up">Wrap-up</h2>
+
+            <p>
+              Chemuxer started as a lightweight, terminal-first editor for Che.
+              Since then, broader tools like
+              <a href="https://github.com/herdrdev/herdr">herdr</a> and
+              <a href="https://github.com/stablyai/orca">orca</a> have appeared,
+              and Chemuxer stays focused as a lightweight editor you can try in
+              one workspace.
+            </p>
+
+            <p>
+              These projects overlap, but they are not drop-in replacements:
+            </p>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>What it is</th>
+                  <th>Where it fits</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <a href="https://github.com/che-incubator/chemuxer"
+                      >Chemuxer</a
+                    >
+                  </td>
+                  <td>
+                    Browser-based terminal multiplexer for Eclipse Che
+                    workspaces
+                  </td>
+                  <td>
+                    Lightweight editor inside Che, with local or workspace-level
+                    agent integration
+                  </td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/herdrdev/herdr">herdr</a></td>
+                  <td>Terminal-native runtime for coding agents</td>
+                  <td>
+                    Persistent agent sessions in your existing local or SSH
+                    terminal
+                  </td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/stablyai/orca">Orca</a></td>
+                  <td>
+                    Agent IDE with chat, terminal, orchestration, bots, and
+                    integrations
+                  </td>
+                  <td>
+                    Broader agent workflows across local and remote machines
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p>
+              Chemuxer is an active che-incubator project. Try it and let me
+              know what you think. The
+              <a href="https://github.com/che-incubator/chemuxer">repo</a> has
+              the full feature list and architecture notes, and it’s the place
+              to file issues.
+            </p>
+          </div>
+          <a
+            class="u-url"
+            href="/2026/12/21/@oleksii.kurinnyi-getting-started-with-chemuxer.html"
+            hidden
+          ></a>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer h-card">
+      <data class="u-url" href="/"></data>
+
+      <div class="wrapper">
+        <h2 class="footer-heading">Eclipse Che Blog</h2>
+
+        <div class="footer-col-wrapper">
+          <div class="footer-col footer-col-1">
+            <ul class="contact-list">
+              <li class="p-name">Eclipse Che Blog</li>
+              <li>
+                <a class="u-email" href="mailto:che-dev@eclipse.org"
+                  >che-dev@eclipse.org</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col footer-col-2">
+            <ul class="social-media-list">
+              <li>
+                <a href="https://github.com/eclipse-che"
+                  ><svg class="svg-icon">
+                    <use
+                      xlink:href="/assets/minima-social-icons.svg#github"
+                    ></use>
+                  </svg>
+                  <span class="username">eclipse-che</span></a
+                >
+              </li>
+              <li>
+                <a href="https://www.twitter.com/eclipse_che"
+                  ><svg class="svg-icon">
+                    <use
+                      xlink:href="/assets/minima-social-icons.svg#twitter"
+                    ></use>
+                  </svg>
+                  <span class="username">eclipse_che</span></a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col footer-col-3">
+            <p>Eclipse Che runs IDEs in Kubernetes.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
